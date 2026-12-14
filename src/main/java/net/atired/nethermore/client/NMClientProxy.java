@@ -18,6 +18,7 @@ public class NMClientProxy {
 
     public float nihiloNess=0.0f;
     public float tarNess=0.0f;
+    public float saltNess=0.0f;
     public float redNess=0.0f;
     public float redNess2=0.0f;
     public int blueCD=0;

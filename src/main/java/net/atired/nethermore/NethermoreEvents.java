@@ -183,8 +183,10 @@ public class NethermoreEvents {
 //        }
         biomeMap.put(NMBiomeInit.HAUNTED_CRAGS,biomes.getHolder(NMBiomeInit.HAUNTED_CRAGS).get());
         biomeMap.put(NMBiomeInit.SCRAMBLED_PITS,biomes.getHolder(NMBiomeInit.SCRAMBLED_PITS).get());
+        biomeMap.put(NMBiomeInit.SALT_FLATS,biomes.getHolder(NMBiomeInit.SALT_FLATS).get());
         biomeMap.put(Biomes.SOUL_SAND_VALLEY,biomes.getHolder(Biomes.SOUL_SAND_VALLEY).get());
         biomeMap.put(Biomes.BASALT_DELTAS,biomes.getHolder(Biomes.BASALT_DELTAS).get());
+        biomeMap.put(Biomes.NETHER_WASTES,biomes.getHolder(Biomes.NETHER_WASTES).get());
         Registry<LevelStem> levelStems = registryAccess.registryOrThrow(Registries.LEVEL_STEM);
 
         for (ResourceKey<LevelStem> levelStemResourceKey : levelStems.registryKeySet()) {
@@ -196,6 +198,7 @@ public class NethermoreEvents {
                     ImmutableSet.Builder<Holder<Biome>> biomeHolders = ImmutableSet.builder();
                     biomes.getHolder(NMBiomeInit.HAUNTED_CRAGS).ifPresent(biomeHolders::add);
                     biomes.getHolder(NMBiomeInit.SCRAMBLED_PITS).ifPresent(biomeHolders::add);
+                    biomes.getHolder(NMBiomeInit.SALT_FLATS).ifPresent(biomeHolders::add);
                     expandAccessor.nm$appendBiomes(biomeHolders.build());
                 }
             }

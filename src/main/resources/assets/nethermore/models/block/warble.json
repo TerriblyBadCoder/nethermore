@@ -1,0 +1,9 @@
+
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "nethermore:block/warble_top",
+    "side": "nethermore:block/warble_side",
+    "top": "nethermore:block/warble_top"
+  }
+}

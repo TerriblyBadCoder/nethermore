@@ -52,5 +52,11 @@ public class NMFeatures {
             FEATURES.register("outcrop_feature", () -> new BasaltOutcropFeature(NoneFeatureConfiguration.CODEC));
     public static final Supplier<Feature<NoneFeatureConfiguration>> SALT_FEATURE =
             FEATURES.register("salt_feature", () -> new SaltOutcropFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> WS_FEATURE =
+            FEATURES.register("ws_feature", () -> new WarbleStreaksFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> SALT_PILLARS_FEATURE =
+            FEATURES.register("salt_pillars_feature", () -> new SaltPillarsFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> BEDROCK_CHUTE_FEATURE =
+            FEATURES.register("bedrock_chute_feature", () -> new BedrockChuteFeature(NoneFeatureConfiguration.CODEC));
 
 }

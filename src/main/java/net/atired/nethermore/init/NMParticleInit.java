@@ -1,11 +1,14 @@
 package net.atired.nethermore.init;
 
+import com.mojang.serialization.MapCodec;
 import net.atired.nethermore.Nethermore;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class NMParticleInit {
@@ -54,5 +57,21 @@ public class NMParticleInit {
     public static final Supplier<SimpleParticleType> HEXATED_POP_CIRCLE_PARTICLE = PARTICLE_TYPES.register(
             "hexated_pop_circle",
             () -> new SimpleParticleType(false)
+    );
+    public static final Supplier<ParticleType<BlockParticleOption>> IRIDESCENT_POWDER_PARTICLE = PARTICLE_TYPES.register(
+            "iridescent_powder",
+            () -> new ParticleType<BlockParticleOption>(false) {
+                @Override
+                public MapCodec<BlockParticleOption> codec() {
+                    Function<ParticleType<BlockParticleOption>, MapCodec<BlockParticleOption>> codecGetter = BlockParticleOption::codec;
+                    return  codecGetter.apply(this);
+                }
+
+                @Override
+                public StreamCodec<? super RegistryFriendlyByteBuf, BlockParticleOption> streamCodec() {
+                    Function<ParticleType<BlockParticleOption>,  StreamCodec<? super RegistryFriendlyByteBuf, BlockParticleOption>> codecGetter = BlockParticleOption::streamCodec;
+                    return  codecGetter.apply(this);
+                }
+            }
     );
 }

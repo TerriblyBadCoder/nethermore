@@ -2,7 +2,7 @@ package net.atired.nethermore.init;
 
 import net.atired.nethermore.Nethermore;
 import net.atired.nethermore.blocks.*;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -30,6 +30,20 @@ public class NMBlockInit {
             () -> new SoulSandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE).mapColor(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<Block> BILE_BRICKS = registerBlock("bile_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE).mapColor(MapColor.COLOR_LIGHT_GREEN)));
+    public static final DeferredBlock<Block> WARBLE = registerBlock("warble",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE).mapColor(MapColor.TERRACOTTA_WHITE)));
+    public static final DeferredBlock<Block> IRIDESCENT_SAND = registerBlock("iridescent_sand",
+            () -> new IridescentSandBlock(new ColorRGBA(0xbacecaFF),BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_CYAN)));
+    public static final DeferredBlock<Block> IRIDESCENT_WEED = registerBlock("iridescent_weed",
+            () -> new GrowthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_CYAN)));
+    public static final DeferredBlock<Block> CHISELED_BEDROCK = registerBlock("chiseled_bedrock",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK)));
+    public static final DeferredBlock<Block> CHISELED_BEDROCK_LAMP = registerBlock("chiseled_bedrock_lamp",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel((state) -> {
+                return 15;
+            })));
+    public static final DeferredBlock<Block> CABLE = registerBlock("cable",
+            () -> new CableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SCAFFOLDING)));
     public static final DeferredBlock<Block> SMOKED_SALT_BLOCK = registerBlock("smoked_salt_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT).mapColor(MapColor.COLOR_ORANGE)));
     public static final DeferredBlock<Block> CHISELED_SMOKED_SALT_BLOCK = registerBlock("chiseled_smoked_salt_block",

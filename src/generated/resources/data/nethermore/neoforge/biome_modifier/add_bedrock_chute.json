@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "nethermore:salt_flats",
+  "features": "nethermore:bedrock_chute_placed",
+  "step": "vegetal_decoration"
+}

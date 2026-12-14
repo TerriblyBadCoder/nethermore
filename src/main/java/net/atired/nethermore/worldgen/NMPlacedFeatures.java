@@ -34,6 +34,10 @@ public class NMPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CORKBORED_PK = registerKey("corkbored_placed");
     public static final ResourceKey<PlacedFeature> OUTCROP_PK = registerKey("outcrop_placed");
     public static final ResourceKey<PlacedFeature> SALT_PK = registerKey("salt_placed");
+    public static final ResourceKey<PlacedFeature> WARBLE_STREAK_PK = registerKey("ws_placed");
+    public static final ResourceKey<PlacedFeature> SALT_PILLARS_PK = registerKey("salt_pillars_placed");
+    public static final ResourceKey<PlacedFeature> BEDROCK_CHUTE_PK = registerKey("bedrock_chute_placed");
+
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -73,6 +77,12 @@ public class NMPlacedFeatures {
                 commonPlacement(64, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(30), VerticalAnchor.aboveBottom(54))));
         register(context, SALT_PK, configuredFeatures.getOrThrow(NMConfiguredFeatures.SALT_KEY),
                 commonPlacement(4, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(30), VerticalAnchor.belowTop(20))));
+        register(context, WARBLE_STREAK_PK, configuredFeatures.getOrThrow(NMConfiguredFeatures.WS_KEY),
+                commonPlacement(3, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(30), VerticalAnchor.belowTop(68))));
+        register(context, SALT_PILLARS_PK, configuredFeatures.getOrThrow(NMConfiguredFeatures.SALT_PILLARS_KEY),
+                commonPlacement(32, HeightRangePlacement.triangle(VerticalAnchor.belowTop(35), VerticalAnchor.belowTop(10))));
+        register(context, BEDROCK_CHUTE_PK, configuredFeatures.getOrThrow(NMConfiguredFeatures.BEDROCK_CHUTE_KEY),
+                commonPlacement(12, HeightRangePlacement.triangle(VerticalAnchor.belowTop(13), VerticalAnchor.belowTop(6))));
 
     }
     public static List<PlacementModifier> typicalPlacement(PlacementModifier pCountPlacement, PlacementModifier pHeightRange) {

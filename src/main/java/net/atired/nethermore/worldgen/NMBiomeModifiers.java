@@ -38,6 +38,9 @@ public class NMBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_CORKBORED = registerKey("add_corkbored");
     public static final ResourceKey<BiomeModifier> ADD_OUTCROP = registerKey("add_outcrop");
     public static final ResourceKey<BiomeModifier> ADD_SALT = registerKey("add_salt");
+    public static final ResourceKey<BiomeModifier> ADD_WS = registerKey("add_ws");
+    public static final ResourceKey<BiomeModifier> ADD_SALT_PILLARS = registerKey("add_salt_pillars");
+    public static final ResourceKey<BiomeModifier> ADD_BEDROCK_CHUTE = registerKey("add_bedrock_chute");
 
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
@@ -115,6 +118,18 @@ public class NMBiomeModifiers {
                 HolderSet.direct(biomes.getOrThrow(Biomes.NETHER_WASTES)),
                 HolderSet.direct(placedFeatures.getOrThrow(NMPlacedFeatures.SALT_PK)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
+        context.register(ADD_WS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(NMBiomeInit.SALT_FLATS)),
+                HolderSet.direct(placedFeatures.getOrThrow(NMPlacedFeatures.WARBLE_STREAK_PK)),
+                GenerationStep.Decoration.UNDERGROUND_ORES));
+        context.register(ADD_SALT_PILLARS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(NMBiomeInit.SALT_FLATS)),
+                HolderSet.direct(placedFeatures.getOrThrow(NMPlacedFeatures.SALT_PILLARS_PK)),
+                GenerationStep.Decoration.UNDERGROUND_ORES));
+        context.register(ADD_BEDROCK_CHUTE, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(NMBiomeInit.SALT_FLATS)),
+                HolderSet.direct(placedFeatures.getOrThrow(NMPlacedFeatures.BEDROCK_CHUTE_PK)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
     }
 
     private static ResourceKey<BiomeModifier> registerKey(String name) {

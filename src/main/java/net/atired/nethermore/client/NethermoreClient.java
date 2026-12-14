@@ -48,6 +48,8 @@ public class NethermoreClient {
     public static PostChain TARRED = null;
     public static ResourceLocation TUMOREFFECT = Nethermore.getId("shaders/post/tumor.json");
     public static PostChain TUMOR = null;
+    public static ResourceLocation SALTEDEFFECT = Nethermore.getId("shaders/post/salted.json");
+    public static PostChain SALTED = null;
     public static ResourceLocation SCRAMBLEDEFFECT = Nethermore.getId("shaders/post/scrambled.json");
     public static PostChain SCRAMBLED = null;
     public static ResourceLocation CHERRYEFFECT = Nethermore.getId("shaders/post/cherry.json");
@@ -99,7 +101,7 @@ public class NethermoreClient {
 //            renderHauntedCragsSky(posestack);
         }
         if(renderLevelStageEvent.getStage()== RenderLevelStageEvent.Stage.AFTER_ENTITIES&&DEPTH_TARGET!=null){
-            PostChain[] chains = {TUMOR,SCRAMBLED};
+            PostChain[] chains = {TUMOR,SCRAMBLED,SALTED};
             DEPTH_TARGET.copyDepthFrom(Minecraft.getInstance().getMainRenderTarget());
 
             //RESET
@@ -152,6 +154,18 @@ public class NethermoreClient {
 
         event.register((blockState, blockAndTintGetter, blockPos, tintIndex) -> {
             if(blockPos!=null){
+                float minimal = Math.min(1.0f,0.8f+ NMsimplexNoise.sampleNoise3D(blockPos.getX(),blockPos.getY()/4.0f,blockPos.getZ(),90.0f)%0.2f);
+                int a = (int)(minimal*255);
+                minimal = Math.min(1.0f,0.8f+ NMsimplexNoise.sampleNoise3D(blockPos.getX(),blockPos.getY()/3.0f,blockPos.getZ()/2.0f,90.0f)%0.2f);
+                int b = (int)(minimal*255);
+                minimal = Math.min(1.0f,0.8f+ NMsimplexNoise.sampleNoise3D(blockPos.getX()/2.0f,blockPos.getY()/5.0f,blockPos.getZ()+400,90.0f)%0.2f);
+                int c = (int)(minimal*255);
+                return new Color(a,b,c,255).getRGB();
+            }
+            return 0xAAAAAAAA;
+        }, NMBlockInit.IRIDESCENT_SAND.get(),NMBlockInit.IRIDESCENT_WEED.get());
+        event.register((blockState, blockAndTintGetter, blockPos, tintIndex) -> {
+            if(blockPos!=null){
                 float minimal = Math.min(1.0f,0.9f+ NMsimplexNoise.sampleNoise3D(blockPos.getX(),blockPos.getY()*4.0f,blockPos.getZ(),4.0f)/12.5f);
                 int a = (int)(minimal*255);
                  minimal = Math.min(1.0f,0.6f+ NMsimplexNoise.sampleNoise3D(blockPos.getX(),blockPos.getY()*3.0f,blockPos.getZ()/2.0f,4.0f)/12.5f);
@@ -184,6 +198,7 @@ public class NethermoreClient {
         event.registerSpriteSet(NMParticleInit.RUNE_PARTICLE.get(), RuneParticle.Provider::new);
         event.registerSpriteSet(NMParticleInit.TEAR_PARTICLE.get(), TearParticle.Provider::new);
         event.registerSpriteSet(NMParticleInit.SOUL_BOOM_PARTICLE.get(), SoulBoomParticle.Provider::new);
+        event.registerSpriteSet(NMParticleInit.IRIDESCENT_POWDER_PARTICLE.get(), IridescentPowderParticle.Provider::new);
     }
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -214,6 +229,8 @@ public class NethermoreClient {
             TARRED.resize(Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
             SCRAMBLED= new PostChain(Minecraft.getInstance().getTextureManager(), accessor.nethermore$myPrecious(), Minecraft.getInstance().getMainRenderTarget(), SCRAMBLEDEFFECT);
             SCRAMBLED.resize(Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
+            SALTED= new PostChain(Minecraft.getInstance().getTextureManager(), accessor.nethermore$myPrecious(), Minecraft.getInstance().getMainRenderTarget(), SALTEDEFFECT);
+            SALTED.resize(Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
             CHERRY= new PostChain(Minecraft.getInstance().getTextureManager(), accessor.nethermore$myPrecious(), Minecraft.getInstance().getMainRenderTarget(), CHERRYEFFECT);
             CHERRY.resize(Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
             TUMOR= new PostChain(Minecraft.getInstance().getTextureManager(), accessor.nethermore$myPrecious(), Minecraft.getInstance().getMainRenderTarget(), TUMOREFFECT);
@@ -239,6 +256,7 @@ public class NethermoreClient {
             SCRAMBLED.resize(SIZED[0],SIZED[1]);
             GAZING.resize(SIZED[0],SIZED[1]);
             CHERRY.resize(SIZED[0],SIZED[1]);
+            SALTED.resize(SIZED[0],SIZED[1]);
             if(DEPTH_TARGET!=null){
 
                 ARM_DEPTH_TARGET.resize(SIZED[0],SIZED[1],true);

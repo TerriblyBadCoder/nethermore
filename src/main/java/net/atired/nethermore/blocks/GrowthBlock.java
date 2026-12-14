@@ -32,6 +32,6 @@ public class GrowthBlock extends BushBlock {
     }
 
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(BlockTags.NYLIUM) || state.is(BlockTags.SOUL_FIRE_BASE_BLOCKS) || state.is(NMBlockInit.BILESTONE) ||state.is(NMBlockInit.TOPPED_BILESTONE) || super.mayPlaceOn(state, level, pos);
+        return state.is(BlockTags.NYLIUM) || state.is(BlockTags.SOUL_FIRE_BASE_BLOCKS)|| state.is(NMBlockInit.IRIDESCENT_SAND) || state.is(NMBlockInit.BILESTONE) ||state.is(NMBlockInit.TOPPED_BILESTONE) || super.mayPlaceOn(state, level, pos);
     }
 }

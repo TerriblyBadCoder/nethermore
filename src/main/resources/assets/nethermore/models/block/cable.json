@@ -1,0 +1,32 @@
+{   "parent": "block/block",
+  "display": {
+    "head": {
+      "rotation": [ -60, 0, 0 ],
+      "translation": [ 0, 5, -9],
+      "scale":[ 1, 1, 1]
+    },
+    "thirdperson_righthand": {
+      "rotation": [ 0, 0, 0 ],
+      "translation": [ 0, 0, 0],
+      "scale": [ 0.375, 0.375, 0.375 ]
+    }
+  },
+  "textures": {
+    "top": "nethermore:block/cable",
+    "particle": "nethermore:block/cable"
+  },
+  "elements": [
+    {
+      "from": [6, 0, 6 ],
+      "to": [10, 16,10 ],
+      "faces": {
+        "down":  { "uv": [ 4,0,8,4 ], "texture": "#top", "cullface": "down" },
+        "up":    { "uv": [4,0,8,4 ], "texture": "#top" },
+        "north": { "uv": [  0,0,4,16 ], "texture": "#top" },
+        "south": { "uv": [  0,0,4,16], "texture": "#top" },
+        "west":  { "uv": [  0,0,4,16 ], "texture": "#top" },
+        "east":  { "uv": [  0,0,4,16 ], "texture": "#top" }
+      }
+    }
+  ]
+}

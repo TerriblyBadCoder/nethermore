@@ -6,6 +6,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 
 public class NMBiomeInit {
+    public static final ResourceKey<Biome> SALT_FLATS = ResourceKey.create(
+            Registries.BIOME,
+            Nethermore.getId("salt_flats")
+    );
     public static final ResourceKey<Biome> HAUNTED_CRAGS = ResourceKey.create(
             Registries.BIOME,
             Nethermore.getId("haunted_crags")

@@ -37,11 +37,15 @@ public abstract class NMMultiBiomeSourceNoiseMixin implements BiomeSourceAccesso
                 return map.get(NMBiomeInit.HAUNTED_CRAGS);
             if(called.is(Biomes.SOUL_SAND_VALLEY))
                 return map.get(NMBiomeInit.SCRAMBLED_PITS);
+            if(called.is(Biomes.NETHER_WASTES))
+                return map.get(NMBiomeInit.SALT_FLATS);
         } else if(new Vec3(x,0,z).length()<=492){
             if(called.is(NMBiomeInit.HAUNTED_CRAGS))
                 return map.get(Biomes.BASALT_DELTAS);
             if(called.is(NMBiomeInit.SCRAMBLED_PITS))
                 return map.get(Biomes.SOUL_SAND_VALLEY);
+            if(called.is(NMBiomeInit.SALT_FLATS))
+                return map.get(Biomes.NETHER_WASTES);
         }
         return called;
     }

@@ -3,12 +3,14 @@ package net.atired.nethermore.mixin;
 import net.atired.nethermore.accessors.GameRendererResourceManagerAccessor;
 import net.atired.nethermore.accessors.PostChainDepthPassAccessor;
 import net.atired.nethermore.client.NethermoreClient;
+import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.PostPass;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.neoforged.neoforge.client.ClientHooks;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,10 +19,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GameRenderer.class)
-public class NMGameRendererMixin implements GameRendererResourceManagerAccessor {
+public abstract class NMGameRendererMixin implements GameRendererResourceManagerAccessor {
     @Shadow
     @Final
     private ResourceManager resourceManager;
+
+    @Shadow protected abstract double getFov(Camera activeRenderInfo, float partialTicks, boolean useFOVSetting);
 
     @Override
     public ResourceManager nethermore$myPrecious() {
@@ -28,7 +32,7 @@ public class NMGameRendererMixin implements GameRendererResourceManagerAccessor 
     }
     @Inject(method = "render",at= @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;doEntityOutline()V",ordinal = 0,shift= At.Shift.AFTER))
     private void renderCFDepth(DeltaTracker deltaTracker, boolean renderLevel, CallbackInfo ci){
-        PostChain[] chains = {NethermoreClient.TUMOR,NethermoreClient.SCRAMBLED};
+        PostChain[] chains = {NethermoreClient.TUMOR,NethermoreClient.SCRAMBLED,NethermoreClient.SALTED};
         NethermoreClient.ARM_DEPTH_TARGET.copyDepthFrom(Minecraft.getInstance().getMainRenderTarget());
 
         //RESET
@@ -48,6 +52,20 @@ public class NMGameRendererMixin implements GameRendererResourceManagerAccessor 
                 chain.setUniform("GameTime",(Minecraft.getInstance().level.getGameTime()%24000));
                 chain.setUniform("FadeInTest",NethermoreClient.PROXY.blueNess);
                 chain.setUniform("Pixelation",1.0f-NethermoreClient.PROXY.lightNess);
+                chain.process(deltaTracker.getRealtimeDeltaTicks());
+            }
+            if(NethermoreClient.PROXY!=null&& NethermoreClient.PROXY.saltNess>0.01f){
+
+                PostChain chain = NethermoreClient.SALTED;
+                chain.setUniform("GameTime",(Minecraft.getInstance().level.getGameTime()%24000));
+                chain.setUniform("FadeInTest",NethermoreClient.PROXY.saltNess);
+                Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+                chain.setUniform("Pitch",cam.getXRot());
+                chain.setUniform("Yaw",cam.getYRot());
+                chain.setUniform("CamPosX",cam.getPosition().toVector3f().x);
+                chain.setUniform("CamPosY",cam.getPosition().toVector3f().y);
+                chain.setUniform("CamPosZ",cam.getPosition().toVector3f().z);
+                chain.setUniform("FieldOfView",(float)getFov(cam,deltaTracker.getRealtimeDeltaTicks(),true));
                 chain.process(deltaTracker.getRealtimeDeltaTicks());
             }
             if(NethermoreClient.PROXY!=null&& NethermoreClient.PROXY.tarNess>0.01f){

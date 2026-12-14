@@ -14,12 +14,15 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -81,27 +84,37 @@ public class NethermoreClientEvents {
         }else{
             NethermoreClient.PROXY.tarNess*=0.8f;
         }
-        if(Minecraft.getInstance().player!=null&&Minecraft.getInstance().level.getBiome(Minecraft.getInstance().player.getOnPos()).is(NMBiomeInit.HAUNTED_CRAGS)) {
-            NethermoreClient.PROXY.blueNess= Mth.lerp(0.1f,NethermoreClient.PROXY.blueNess,1.0f);
-            if( NethermoreClient.PROXY.blueCD<=0){
-                if(Math.random()>0.9){
-                    NethermoreClient.PROXY.lightNess=0.99f;
-                    Minecraft.getInstance().player.playSound(SoundEvents.LIGHTNING_BOLT_IMPACT,0.2f,0.6f-(float)Math.random()/8.0f);
-                    Minecraft.getInstance().player.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER,1.1f,0.6f-(float)Math.random()/8.0f);
-                    NethermoreClient.PROXY.blueCD=300+(int)(Math.random()*100);
+
+        if(Minecraft.getInstance().player!=null){
+
+            Holder<Biome> biomeResourceKey = Minecraft.getInstance().level.getBiome(Minecraft.getInstance().player.getOnPos());
+            if(biomeResourceKey.is(NMBiomeInit.HAUNTED_CRAGS)) {
+                NethermoreClient.PROXY.blueNess= Mth.lerp(0.1f,NethermoreClient.PROXY.blueNess,1.0f);
+                if( NethermoreClient.PROXY.blueCD<=0){
+                    if(Math.random()>0.9){
+                        NethermoreClient.PROXY.lightNess=0.99f;
+                        Minecraft.getInstance().player.playSound(SoundEvents.LIGHTNING_BOLT_IMPACT,0.2f,0.6f-(float)Math.random()/8.0f);
+                        Minecraft.getInstance().player.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER,1.1f,0.6f-(float)Math.random()/8.0f);
+                        NethermoreClient.PROXY.blueCD=300+(int)(Math.random()*100);
+                    }
+                }else{
+                    NethermoreClient.PROXY.blueCD-=1;
                 }
+
             }else{
-                NethermoreClient.PROXY.blueCD-=1;
+                NethermoreClient.PROXY.blueNess*=0.86f;
             }
+            if(biomeResourceKey.is(NMBiomeInit.SALT_FLATS)) {
+                NethermoreClient.PROXY.saltNess= Mth.lerp(0.1f,NethermoreClient.PROXY.saltNess,1.0f);
+            }else {
+                NethermoreClient.PROXY.saltNess *= 0.96f;
+            }
+            if(biomeResourceKey.is(NMBiomeInit.SCRAMBLED_PITS)) {
+                NethermoreClient.PROXY.nihiloNess= Mth.lerp(0.1f,NethermoreClient.PROXY.nihiloNess,1.0f);
 
-        }else{
-            NethermoreClient.PROXY.blueNess*=0.86f;
-        }
-        if(Minecraft.getInstance().player!=null&&Minecraft.getInstance().level.getBiome(Minecraft.getInstance().player.getOnPos()).is(NMBiomeInit.SCRAMBLED_PITS)) {
-            NethermoreClient.PROXY.nihiloNess= Mth.lerp(0.1f,NethermoreClient.PROXY.nihiloNess,1.0f);
-
-        }else{
-            NethermoreClient.PROXY.nihiloNess*=0.96f;
+            }else{
+                NethermoreClient.PROXY.nihiloNess*=0.96f;
+            }
         }
     }
 
@@ -116,6 +129,11 @@ public class NethermoreClientEvents {
         if(NethermoreClient.PROXY.blueNess>0.01f) {
             computeFogColor.scaleNearPlaneDistance(1.0f-NethermoreClient.PROXY.blueNess*1.1f+NethermoreClient.PROXY.lightNess*1.8f);
             computeFogColor.scaleFarPlaneDistance(1.0f-NethermoreClient.PROXY.blueNess*0.03f+NethermoreClient.PROXY.lightNess*1.08f);
+            computeFogColor.setCanceled(true);
+        }
+        if(NethermoreClient.PROXY.saltNess>0.01f) {
+            computeFogColor.scaleNearPlaneDistance(1.0f-NethermoreClient.PROXY.saltNess*0.5f);
+            computeFogColor.scaleFarPlaneDistance(1.0f+NethermoreClient.PROXY.saltNess*0.2f);
             computeFogColor.setCanceled(true);
         }
         if(NethermoreClient.PROXY.nihiloNess>0.01f) {
@@ -136,6 +154,13 @@ public class NethermoreClientEvents {
             computeFogColor.setRed(computeFogColor.getRed()*0.1f);
             computeFogColor.setBlue(computeFogColor.getBlue()*0.1f);
             computeFogColor.setGreen(computeFogColor.getGreen()*0.1f);
+        }
+        if(NethermoreClient.PROXY.saltNess>0.01f){
+
+            float posY = (float)(1.0-Math.clamp(128.1-cam.getPosition().y,0.0,1.0))*NethermoreClient.PROXY.saltNess;
+            computeFogColor.setBlue(computeFogColor.getBlue()*(1.0f-posY));
+            computeFogColor.setGreen(computeFogColor.getGreen()*(1.0f-posY));
+            computeFogColor.setRed(computeFogColor.getRed()*(1.0f-posY));
         }
         if(NethermoreClient.PROXY.lightNess>0.01f){
             computeFogColor.setBlue(computeFogColor.getBlue()*(1.0f+2*NethermoreClient.PROXY.lightNess)+NethermoreClient.PROXY.lightNess/2.0f);

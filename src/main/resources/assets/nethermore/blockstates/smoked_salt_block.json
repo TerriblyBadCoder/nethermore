@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
-      "model": "nethermore:block/smoked_salt_block"
-    }
+    "": [
+      {
+        "model": "nethermore:block/smoked_salt_block"
+      },
+      {
+        "model": "nethermore:block/smoked_salt_block",
+        "x": 90
+      },
+      {
+        "model": "nethermore:block/smoked_salt_block",
+        "x": 180
+      },
+      {
+        "model": "nethermore:block/smoked_salt_block",
+        "x": 270
+      }
+    ]
   }
+
 }

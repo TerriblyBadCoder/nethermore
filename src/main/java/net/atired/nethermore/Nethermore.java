@@ -30,7 +30,6 @@ public class Nethermore {
     public Nethermore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::loadComplete);
-        SurfaceRuleCollector.NETHER.addFromMods(ResourceLocation.fromNamespaceAndPath("minecraft", "rules/nether"), NMSurfaceRules.nether());
 
         NMItemInit.ITEMS.register(modEventBus);
         NMBlockInit.BLOCKS.register(modEventBus);
@@ -48,10 +47,13 @@ public class Nethermore {
         NMFeatures.FEATURES.register(modEventBus);
         NMCreativeTabs.TABS.register(modEventBus);
         NMMobEffectInit.MOB_EFFECTS.register(modEventBus);
+
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
     public void loadComplete(FMLLoadCompleteEvent event) {
         event.enqueueWork(NMFluidInit::postInit);
+        SurfaceRuleCollector.NETHER.addFromMods(ResourceLocation.fromNamespaceAndPath("minecraft", "rules/nether"), NMSurfaceRules.nether());
+
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

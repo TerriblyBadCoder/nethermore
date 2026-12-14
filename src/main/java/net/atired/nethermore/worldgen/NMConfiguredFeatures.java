@@ -30,6 +30,9 @@ public class NMConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CORKBORED_KEY = registerKey("corkbored");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OUTCROP_KEY = registerKey("outcrop");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SALT_KEY = registerKey("salt");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WS_KEY = registerKey("ws");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SALT_PILLARS_KEY = registerKey("salt_pillars");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BEDROCK_CHUTE_KEY = registerKey("bedrock_chute");
 
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -51,6 +54,9 @@ public class NMConfiguredFeatures {
         register(context, CORKBORED_KEY,NMFeatures.CORKBORED_FEATURE.get(), new NoneFeatureConfiguration());
         register(context, OUTCROP_KEY,NMFeatures.OUTCROP_FEATURE.get(), new NoneFeatureConfiguration());
         register(context, SALT_KEY,NMFeatures.SALT_FEATURE.get(), new NoneFeatureConfiguration());
+        register(context, WS_KEY,NMFeatures.WS_FEATURE.get(), new NoneFeatureConfiguration());
+        register(context, SALT_PILLARS_KEY,NMFeatures.SALT_PILLARS_FEATURE.get(), new NoneFeatureConfiguration());
+        register(context, BEDROCK_CHUTE_KEY,NMFeatures.BEDROCK_CHUTE_FEATURE.get(), new NoneFeatureConfiguration());
 
 
     }

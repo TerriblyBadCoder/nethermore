@@ -38,6 +38,8 @@ public class NMBlockInit {
             () -> new GrowthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_CYAN)));
     public static final DeferredBlock<Block> CHISELED_BEDROCK = registerBlock("chiseled_bedrock",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK)));
+    public static final DeferredBlock<Block> BEDROCK_TILES = registerBlock("bedrock_tiles",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK)));
     public static final DeferredBlock<Block> CHISELED_BEDROCK_LAMP = registerBlock("chiseled_bedrock_lamp",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel((state) -> {
                 return 15;

@@ -48,6 +48,8 @@ public class NMBlockInit {
             () -> new CableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SCAFFOLDING)));
     public static final DeferredBlock<Block> SMOKED_SALT_BLOCK = registerBlock("smoked_salt_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT).mapColor(MapColor.COLOR_ORANGE)));
+    public static final DeferredBlock<Block> SALT_BLOCK = registerBlock("salt_block",
+            () -> new WetSaltBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT).mapColor(MapColor.COLOR_PINK)));
     public static final DeferredBlock<Block> CHISELED_SMOKED_SALT_BLOCK = registerBlock("chiseled_smoked_salt_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT).mapColor(MapColor.COLOR_ORANGE)));
     public static final BooleanProperty FRUITING = BooleanProperty.create("fruiting");

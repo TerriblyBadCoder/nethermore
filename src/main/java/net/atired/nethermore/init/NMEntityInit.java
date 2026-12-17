@@ -74,4 +74,12 @@ public class NMEntityInit {
             ENTITIES.register("morbid_piglin", () -> EntityType.Builder.of(MorbidPiglinEntity::new, MobCategory.MONSTER)
                     .sized(EntityType.ZOMBIFIED_PIGLIN.getWidth(), EntityType.ZOMBIFIED_PIGLIN.getHeight()).eyeHeight(1.74F).passengerAttachments(2.0125F).ridingOffset(-0.7F).clientTrackingRange(8)
                     .build("morbid_piglin"));
+    public static final Supplier<EntityType<SteamedEntity>> STEAMED =
+            ENTITIES.register("steamed", () -> EntityType.Builder.of(SteamedEntity::new, MobCategory.MONSTER)
+                    .sized(EntityType.ZOMBIFIED_PIGLIN.getWidth()*1.4f, EntityType.ZOMBIFIED_PIGLIN.getHeight()*0.9f).eyeHeight(1.74F).passengerAttachments(2.0125F).ridingOffset(-0.7F).clientTrackingRange(8)
+                    .build("steamed"));
+    public static final Supplier<EntityType<SteamProjectileEntity>> STEAM =
+            ENTITIES.register("steam", () -> EntityType.Builder.of(SteamProjectileEntity::new, MobCategory.MONSTER)
+                    .sized(0.4f, 0.4f).eyeHeight(1.74F).passengerAttachments(2.0125F).ridingOffset(-0.7F).clientTrackingRange(8)
+                    .build("steam"));
 }

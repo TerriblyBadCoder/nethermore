@@ -58,5 +58,7 @@ public class NMFeatures {
             FEATURES.register("salt_pillars_feature", () -> new SaltPillarsFeature(NoneFeatureConfiguration.CODEC));
     public static final Supplier<Feature<NoneFeatureConfiguration>> BEDROCK_CHUTE_FEATURE =
             FEATURES.register("bedrock_chute_feature", () -> new BedrockChuteFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> BEDROCK_PIPELINE_FEATURE =
+            FEATURES.register("bedrock_pipeline_feature", () -> new BedrockPipelineFeature(NoneFeatureConfiguration.CODEC));
 
 }

@@ -21,7 +21,6 @@ public class TarlingEntityRenderer extends MobRenderer<TarlingEntity, TarlingEnt
     public TarlingEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new TarlingEntityModel<>(context.bakeLayer(TarlingEntityModel.LAYER_LOCATION)), 0.5f);
 
-        this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
     }
 
     @Override

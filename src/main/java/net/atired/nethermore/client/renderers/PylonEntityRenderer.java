@@ -20,7 +20,6 @@ public class PylonEntityRenderer extends MobRenderer<PylonEntity, PylonEntityMod
     public PylonEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new PylonEntityModel<>(context.bakeLayer(PylonEntityModel.LAYER_LOCATION)), 0.5f);
 
-        this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
     }
 
     @Override

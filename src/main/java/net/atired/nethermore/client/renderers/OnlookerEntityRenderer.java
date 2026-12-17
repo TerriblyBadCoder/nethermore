@@ -23,7 +23,6 @@ public class OnlookerEntityRenderer extends MobRenderer<OnlookerEntity, Onlooker
     public OnlookerEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new OnlookerEntityModel<>(context.bakeLayer(OnlookerEntityModel.LAYER_LOCATION)), 0.3f);
 
-        this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
     }
 
     @Override

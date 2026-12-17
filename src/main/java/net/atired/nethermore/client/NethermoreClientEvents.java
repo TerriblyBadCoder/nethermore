@@ -180,4 +180,12 @@ public class NethermoreClientEvents {
 //        }
 
     }
+    @SubscribeEvent
+    public static void world(RenderLevelStageEvent renderLevelStageEvent) {
+        if (renderLevelStageEvent.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY && NethermoreClient.PROXY.saltNess > 0.0) {
+//            PoseStack posestack = new PoseStack();
+//            posestack.mulPose(renderLevelStageEvent.getModelViewMatrix());
+//            renderHauntedCragsSky(posestack);
+        }
+    }
 }

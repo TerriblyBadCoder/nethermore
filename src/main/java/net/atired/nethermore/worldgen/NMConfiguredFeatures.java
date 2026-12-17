@@ -33,6 +33,7 @@ public class NMConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WS_KEY = registerKey("ws");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SALT_PILLARS_KEY = registerKey("salt_pillars");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BEDROCK_CHUTE_KEY = registerKey("bedrock_chute");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BEDROCK_PIPELINE_KEY = registerKey("bedrock_pipeline");
 
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -57,6 +58,7 @@ public class NMConfiguredFeatures {
         register(context, WS_KEY,NMFeatures.WS_FEATURE.get(), new NoneFeatureConfiguration());
         register(context, SALT_PILLARS_KEY,NMFeatures.SALT_PILLARS_FEATURE.get(), new NoneFeatureConfiguration());
         register(context, BEDROCK_CHUTE_KEY,NMFeatures.BEDROCK_CHUTE_FEATURE.get(), new NoneFeatureConfiguration());
+        register(context, BEDROCK_PIPELINE_KEY,NMFeatures.BEDROCK_PIPELINE_FEATURE.get(), new NoneFeatureConfiguration());
 
 
     }

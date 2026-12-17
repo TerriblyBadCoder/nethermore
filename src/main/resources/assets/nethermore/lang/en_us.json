@@ -102,6 +102,7 @@
 
 
 
+  "entity.nethermore.steamed": "Steamed",
   "entity.nethermore.noo": "Noo",
   "entity.nethermore.soul": "Soul",
   "entity.nethermore.slither": "Slither",
@@ -109,6 +110,7 @@
   "entity.nethermore.onlooker": "Onlooker",
   "entity.nethermore.beholder": "Beholder",
   "entity.nethermore.ego": "Egocentrist",
+  "entity.nethermore.steam": "Steam",
 
   "biome.nethermore.haunted_crags": "Haunted Crags",
   "biome.nethermore.scrambled_pits": "Scrambled Pits",

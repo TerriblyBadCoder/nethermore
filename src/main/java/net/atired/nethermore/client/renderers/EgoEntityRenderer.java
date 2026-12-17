@@ -18,7 +18,6 @@ public class EgoEntityRenderer extends MobRenderer<EgoEntity, EgoEntityModel<Ego
     public EgoEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new EgoEntityModel<>(context.bakeLayer(EgoEntityModel.LAYER_LOCATION)), 0.5f);
 
-        this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
     }
 
     @Override

@@ -37,6 +37,7 @@ public class NMPlacedFeatures {
     public static final ResourceKey<PlacedFeature> WARBLE_STREAK_PK = registerKey("ws_placed");
     public static final ResourceKey<PlacedFeature> SALT_PILLARS_PK = registerKey("salt_pillars_placed");
     public static final ResourceKey<PlacedFeature> BEDROCK_CHUTE_PK = registerKey("bedrock_chute_placed");
+    public static final ResourceKey<PlacedFeature> BEDROCK_PIPELINE_PK = registerKey("bedrock_pipeline_placed");
 
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
@@ -83,6 +84,8 @@ public class NMPlacedFeatures {
                 commonPlacement(32, HeightRangePlacement.triangle(VerticalAnchor.belowTop(35), VerticalAnchor.belowTop(10))));
         register(context, BEDROCK_CHUTE_PK, configuredFeatures.getOrThrow(NMConfiguredFeatures.BEDROCK_CHUTE_KEY),
                 commonPlacement(12, HeightRangePlacement.triangle(VerticalAnchor.belowTop(13), VerticalAnchor.belowTop(6))));
+        register(context, BEDROCK_PIPELINE_PK, configuredFeatures.getOrThrow(NMConfiguredFeatures.BEDROCK_PIPELINE_KEY),
+                commonPlacement(24, HeightRangePlacement.triangle(VerticalAnchor.belowTop(33), VerticalAnchor.belowTop(13))));
 
     }
     public static List<PlacementModifier> typicalPlacement(PlacementModifier pCountPlacement, PlacementModifier pHeightRange) {

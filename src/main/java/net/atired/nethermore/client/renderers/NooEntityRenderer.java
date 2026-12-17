@@ -19,7 +19,6 @@ public class NooEntityRenderer extends MobRenderer<NooEntity, NooEntityModel<Noo
     public NooEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new NooEntityModel<>(context.bakeLayer(NooEntityModel.LAYER_LOCATION)), 0.5f);
 
-        this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
     }
 
     @Override

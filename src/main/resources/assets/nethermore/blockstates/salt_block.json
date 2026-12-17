@@ -1,7 +1,36 @@
 {
   "variants": {
-    "": {
-      "model": "nethermore:block/salt_block"
-    }
+    "": [
+      {
+        "model": "nethermore:block/salt_block"
+      },
+      {
+        "model": "nethermore:block/salt_block",
+        "x": 90
+      },
+      {
+        "model": "nethermore:block/salt_block",
+        "x": 180
+      },
+      {
+        "model": "nethermore:block/salt_block",
+        "x": 270
+      },
+      {
+        "model": "nethermore:block/saltier_block"
+      },
+      {
+        "model": "nethermore:block/saltier_block",
+        "x": 90
+      },
+      {
+        "model": "nethermore:block/saltier_block",
+        "z": 90
+      },
+      {
+        "model": "nethermore:block/saltier_block",
+        "x": 270
+      }
+    ]
   }
 }

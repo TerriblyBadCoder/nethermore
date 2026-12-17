@@ -92,6 +92,18 @@ public class NMRenderLayers {
     public static ShaderInstance getFadingShaderInstance(){return FADING_SHADER_INSTANCE;}
     public static final RenderStateShard.ShaderStateShard RENDERTYPE_ENTITY_FADING_CULL_SHADER = new RenderStateShard.ShaderStateShard
             (NMRenderLayers::getFadingShaderInstance);
+    public static final Function<ResourceLocation, RenderType> ENTITY_TRANSLUCENT = Util.memoize((p_286156_) -> {
+        RenderType.CompositeState rendertype$compositestate = RenderType.CompositeState.builder()
+                .setShaderState(RenderType.RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
+                .setTextureState(new RenderStateShard.TextureStateShard(p_286156_, false, false))
+                .setTransparencyState(RenderType.TRANSLUCENT_TRANSPARENCY)
+                .setCullState(RenderType.NO_CULL)
+                .setLightmapState(RenderType.LIGHTMAP)
+                .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                .setOverlayState(RenderType.OVERLAY)
+                .createCompositeState(true);
+        return RenderType.create("entity_translucent", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, true, true, rendertype$compositestate);
+    });
     public static final Function<ResourceLocation, RenderType> ENTITY_FADING_CULL = Util.memoize(
             p_286169_ -> {
                 RenderType.CompositeState rendertype$compositestate = RenderType.CompositeState.builder()

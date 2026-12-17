@@ -145,6 +145,7 @@ public class NethermoreEvents {
         event.put(NMEntityInit.ONLOOKER.get(), OnlookerEntity.createOnlookerAttributes().build());
         event.put(NMEntityInit.BEHOLDER.get(), ObserverEntity.createObserverAttributes().build());
         event.put(NMEntityInit.PYLON.get(), PylonEntity.createPylonAttributes().build());
+        event.put(NMEntityInit.STEAMED.get(), SteamedEntity.createSteamedAttributes().build());
     }
     @SubscribeEvent // on the mod event bus
     public static void register(RegisterPayloadHandlersEvent event) {

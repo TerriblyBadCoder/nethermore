@@ -141,6 +141,9 @@ public class NethermoreClient {
         event.registerEntityRenderer(NMEntityInit.MORBID_PIGLIN.get(), MorbidPiglinEntityRenderer::new);
         event.registerEntityRenderer(NMEntityInit.DISGUSTLING.get(), DisgustlingEntityRenderer::new);
         event.registerEntityRenderer(NMEntityInit.DISGUSTLING_HEAD.get(), EmptyEntityRenderer::new);
+
+        event.registerEntityRenderer(NMEntityInit.STEAMED.get(), SteamedEntityRenderer::new);
+        event.registerEntityRenderer(NMEntityInit.STEAM.get(), SteamProjectileEntityRenderer::new);
     }
 
     @SubscribeEvent
@@ -216,6 +219,7 @@ public class NethermoreClient {
         event.registerLayerDefinition(SlitherEntityModel.LAYER_LOCATION, SlitherEntityModel::createBodyLayer);
         event.registerLayerDefinition(MorbidPiglinEntityModel.LAYER_LOCATION, MorbidPiglinEntityModel::createBodyLayer);
         event.registerLayerDefinition(DisgustlingEntityModel.LAYER_LOCATION, DisgustlingEntityModel::createBodyLayer);
+        event.registerLayerDefinition(SteamedEntityModel.LAYER_LOCATION, SteamedEntityModel::createBodyLayer);
     }
     @SubscribeEvent // on the mod event bus only on the physical client
     public static void registerScreens(RegisterMenuScreensEvent event) {

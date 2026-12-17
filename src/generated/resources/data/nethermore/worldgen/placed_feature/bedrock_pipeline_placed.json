@@ -1,0 +1,27 @@
+{
+  "feature": "nethermore:bedrock_pipeline",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 24
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:trapezoid",
+        "max_inclusive": {
+          "below_top": 13
+        },
+        "min_inclusive": {
+          "below_top": 33
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

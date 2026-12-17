@@ -22,6 +22,11 @@ public class SaltPillarsFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = featurePlaceContext.level();
         BlockPos pos = featurePlaceContext.origin();
         RandomSource randumb = featurePlaceContext.random();
+        int yOff = 0;
+        if(Math.random()>0.3){
+            pos=pos.below(40);
+            yOff=-40;
+        }
         if(!level.getBlockState(pos.above()).isEmpty()&&level.getBlockState(pos).isEmpty()){
             float absed = Math.abs(NMsimplexNoise.sampleNoise3D(pos.getX(),pos.getY(),pos.getZ(),10.0f));
             if(absed<0.2){
@@ -29,7 +34,10 @@ public class SaltPillarsFeature extends Feature<NoneFeatureConfiguration> {
             }else{
                 absed = 0.5f+absed*0.5f;
             }
-            int height = (int)((7+randumb.nextInt(10))*absed);
+            int height = (int)((8+randumb.nextInt(10))*absed);
+            if(yOff<0){
+                height=Math.max(height-4,0)+2;
+            }
             for (int i = 0; i < height; i+=1) {
                 int width = (int)Math.pow( (height-i),0.5);
                 int oX = randumb.nextIntBetweenInclusive(-width,width);

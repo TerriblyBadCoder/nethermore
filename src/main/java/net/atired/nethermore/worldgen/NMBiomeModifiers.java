@@ -41,6 +41,7 @@ public class NMBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_WS = registerKey("add_ws");
     public static final ResourceKey<BiomeModifier> ADD_SALT_PILLARS = registerKey("add_salt_pillars");
     public static final ResourceKey<BiomeModifier> ADD_BEDROCK_CHUTE = registerKey("add_bedrock_chute");
+    public static final ResourceKey<BiomeModifier> ADD_BEDROCK_PIPELINE = registerKey("add_bedrock_pipeline");
 
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
@@ -129,6 +130,10 @@ public class NMBiomeModifiers {
         context.register(ADD_BEDROCK_CHUTE, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(NMBiomeInit.SALT_FLATS)),
                 HolderSet.direct(placedFeatures.getOrThrow(NMPlacedFeatures.BEDROCK_CHUTE_PK)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+        context.register(ADD_BEDROCK_PIPELINE, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(NMBiomeInit.SALT_FLATS)),
+                HolderSet.direct(placedFeatures.getOrThrow(NMPlacedFeatures.BEDROCK_PIPELINE_PK)),
                 GenerationStep.Decoration.VEGETAL_DECORATION));
     }
 
